@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Natural Ribera de los Majuelos | Conservación y Custodia Privada</title>
+    
+    <!-- Meta tags SEO de carácter institucional -->
+    <meta name="description" content="Plataforma oficial de divulgación, seguimiento científico y transparencia de la Reserva Natural Ribera de los Majuelos. Conservación y restauración ecológica en el Valle del Alagón, Extremadura.">
+    <meta name="keywords" content="Reserva natural privada, Conservación de la naturaleza, Restauración ecológica, Biodiversidad, Extremadura, Valle del Alagón, Abeja ibérica, Merina Negra, Avileña-Negra Ibérica, Charcas temporales mediterráneas, Bosque de ribera, Ganadería extensiva, Apicultura">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Tipografías Premium: Cormorant Garamond (Editorial) e Inter (Moderna/Científica) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos institucionales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Enlace al archivo de estilos personalizados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABECERA FLOTANTE CON EFECTO GLASSMORPHISM -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-area" onclick="switchTab('inicio')">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">RIBERA DE LOS MAJUELOS</span>
+                    <span class="logo-subtitle">Reserva Natural Privada</span>
+                </div>
+            </div>
+
+            <!-- Navegación de Escritorio -->
+            <nav class="main-navigation">
+                <button onclick="switchTab('inicio')" class="nav-btn active" data-tab="inicio">Inicio</button>
+                <button onclick="switchTab('reserva')" class="nav-btn" data-tab="reserva">La Reserva</button>
+                <button onclick="switchTab('conservacion')" class="nav-btn" data-tab="conservacion">Conservación</button>
+                <button onclick="switchTab('biodiversidad')" class="nav-btn" data-tab="biodiversidad">Biodiversidad</button>
+                <button onclick="switchTab('recursos')" class="nav-btn" data-tab="recursos">Recursos Genéticos</button>
+                <button onclick="switchTab('sostenibilidad')" class="nav-btn" data-tab="sostenibilidad">Uso Sostenible</button>
+                <button onclick="switchTab('actuaciones')" class="nav-btn" data-tab="actuaciones">Actuaciones</button>
+                <button onclick="switchTab('diario')" class="nav-btn" data-tab="diario">Diario de Campo</button>
+                <button onclick="switchTab('transparencia')" class="nav-btn" data-tab="transparencia">Transparencia</button>
+            </nav>
+
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Menú de Navegación Móvil -->
+        <div id="mobile-nav" class="mobile-navigation hidden">
+            <button onclick="switchTab('inicio'); toggleMobileMenu()">Inicio</button>
+            <button onclick="switchTab('reserva'); toggleMobileMenu()">La Reserva</button>
+            <button onclick="switchTab('conservacion'); toggleMobileMenu()">Conservación</button>
+            <button onclick="switchTab('biodiversidad'); toggleMobileMenu()">Biodiversidad</button>
+            <button onclick="switchTab('recursos'); toggleMobileMenu()">Recursos Genéticos</button>
+            <button onclick="switchTab('sostenibilidad'); toggleMobileMenu()">Uso Sostenible</button>
+            <button onclick="switchTab('actuaciones'); toggleMobileMenu()">Actuaciones</button>
+            <button onclick="switchTab('diario'); toggleMobileMenu()">Diario de Campo</button>
+            <button onclick="switchTab('transparencia'); toggleMobileMenu()">Transparencia</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE PÁGINAS DE LA RESERVA (SPA) -->
+    <main class="site-main">
+
+        <!-- ================= INICIO ================= -->
+        <section id="inicio" class="tab-content active">
+            <div class="hero-section">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <span class="hero-badge">Custodia del Territorio · Extremadura</span>
+                        <h1 class="hero-title">Reserva Natural<br><span class="hero-highlight">Ribera de los Majuelos</span></h1>
+                        <p class="hero-subtitle">Conservación de la naturaleza financiada mediante producción agroecológica y gestión sostenible del ecosistema.</p>
+                        <div class="hero-buttons">
+                            <button onclick="switchTab('reserva')" class="btn btn-primary">La Reserva</button>
+                            <button onclick="switchTab('transparencia')" class="btn btn-secondary">Transparencia Económica</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas Clave -->
+            <div class="metrics-section">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-value">120</span>
+                        <span class="metric-label">Hectáreas Gestionadas</span>
+                    </div>
+                    <div class="metric-card">
+                        <span id="counter-species" class="metric-value">45</span>
+                        <span class="metric-label">Especies Censadas</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value">10</span>
+                        <span class="metric-label">Cajas Nido</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value">2</span>
+                        <span class="metric-label">Charcas Creadas</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value">100%</span>
+                        <span class="metric-label">Retorno Apícola</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejes de la Filosofía del Proyecto -->
+            <div class="container section-padding">
+                <div class="section-header">
+                    <h2 class="editorial-title">Filosofía de Gestión</h2>
+                    <div class="editorial-divider"></div>
+                    <p class="section-desc">Un enfoque donde la dehesa, el bosque de ribera y los recursos tradicionales se gestionan de forma holística para promover la resiliencia del paisaje rural.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Custodia del Territorio</h3>
+                        <p>Preservamos la biodiversidad local asumiendo la protección de ecosistemas delicados mediante acuerdos privados de conservación a largo plazo.</p>
+                        <button onclick="switchTab('reserva')" class="card-action">Saber más <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <div class="info-card border-accent">
+                        <div class="info-card-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h3>Herramientas Productivas</h3>
+                        <p>La apicultura tradicional, la ganadería extensiva y el olivar actúan como motores de regeneración botánica y de financiación directa.</p>
+                        <button onclick="switchTab('sostenibilidad')" class="card-action">Uso Sostenible <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h3>Seguimiento Científico</h3>
+                        <p>Monitoreamos la dehesa mediante técnicas rigurosas como el fototrampeo sistemático, censos estacionales y análisis limnológicos.</p>
+                        <button onclick="switchTab('biodiversidad')" class="card-action">Censo Completo <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LA RESERVA & CARTA FUNDACIONAL ================= -->
+        <section id="reserva" class="tab-content">
+            <div class="container section-padding">
+                <div class="grid grid-2 gap-large items-center">
+                    <div>
+                        <span class="section-tag">Nuestra Identidad</span>
+                        <h2 class="editorial-title">Custodia del Valle del Alagón</h2>
+                        <p class="paragraph-lead">La Reserva Natural Ribera de los Majuelos constituye una iniciativa privada dedicada de forma exclusiva a sanar, custodiar y mejorar el patrimonio silvestre.</p>
+                        <p class="paragraph">A través de un modelo de gestión basado en procesos naturales, la finca integra la apicultura tradicional, la ganadería extensiva de razas rústicas locales y la conservación del olivar tradicional. No somos un espacio comercial ni respondemos a criterios productivistas convencionales.</p>
+                    </div>
+                    <div class="accent-box">
+                        <h3>Horizonte de Conservación</h3>
+                        <div class="step-list">
+                            <p><strong>Cese de Insumos (Realizado):</strong> Eliminación total de herbicidas, pesticidas y de la agricultura agresiva de laboreo.</p>
+                            <p><strong>Recuperación Hídrica (En curso):</strong> Excavación de microhumedales y replantación de riberas fluviales degradadas.</p>
+                            <p><strong>Conectividad (Largo plazo):</strong> Compra de fincas limítrofes para crear corredores biológicos exentos de fragmentación territorial.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARTA FUNDACIONAL -->
+                <div class="carta-fundacional-container">
+                    <div class="carta-header">
+                        <span>Compromiso Ético con el Territorio</span>
+                        <h2>Carta Fundacional</h2>
+                    </div>
+                    <div class="carta-body">
+                        <p class="carta-lead">"Reconocemos el valor intrínseco de cada especie silvestre y nos comprometemos a legar un territorio ecológicamente más funcional que el que recibimos."</p>
+                        <p>La dehesa y la ribera del Alagón son el fruto de una herencia natural que nos trasciende. Declaramos que los recursos obtenidos por las producciones agroecológicas secundarias de la marca aliada Zahra del Alagón se destinarán de forma permanente a la regeneración de los ecosistemas, la restauración vegetal y la investigación científica de este espacio protegido.</p>
+                        <div class="carta-footer">
+                            <p class="signature-title">Consejo de Custodia de la Reserva</p>
+                            <p class="signature-loc">Ribera de los Majuelos, Extremadura, España</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONSERVACIÓN ================= -->
+        <section id="conservacion" class="tab-content">
+            <div class="container section-padding">
+                <div class="section-header">
+                    <span class="section-tag">Líneas de Trabajo</span>
+                    <h2 class="editorial-title">Conservación de Hábitats y Especies</h2>
+                    <div class="editorial-divider"></div>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="conservation-card">
+                        <span class="card-category">Hábitat</span>
+                        <h4>Patrimonio Natural Existente</h4>
+                        <p>Protección integral de las formaciones de encinar maduro y matorral noble mediterráneo (acebuche, lentisco, retama), garantizando el refugio de fauna.</p>
+                    </div>
+
+                    <div class="conservation-card">
+                        <span class="card-category">Riberas</span>
+                        <h4>Restauración de Bosques de Galería</h4>
+                        <p>Revegetación progresiva de los márgenes erosionados del curso fluvial mediante la plantación de alisos, sauces y fresnos nativos protegidos.</p>
+                    </div>
+
+                    <div class="conservation-card">
+                        <span class="card-category">Anfibios</span>
+                        <h4>Charcas Temporales Mediterráneas</h4>
+                        <p>Mantenimiento de pequeños humedales estacionales diseñados específicamente para asegurar el ciclo reproductivo de sapillos, ranas y tritones.</p>
+                    </div>
+
+                    <div class="conservation-card">
+                        <span class="card-category">Avifauna</span>
+                        <h4>Nidificación Activa</h4>
+                        <p>Mantenimiento de 10 cajas nido forestales de madera adecuadas para aves insectívoras de bosque e instalación de posaderos para rapaces.</p>
+                    </div>
+
+                    <div class="conservation-card">
+                        <span class="card-category">Quirópteros</span>
+                        <h4>Refugios de Murciélagos</h4>
+                        <p>Instalación de refugios en troncos para potenciar las colonias de quirópteros forestales, actuando como eficaces insecticidas biológicos nocturnos.</p>
+                    </div>
+
+                    <div class="conservation-card alert-card">
+                        <span class="card-category text-alert">Seguridad Ambiental</span>
+                        <h4 class="text-alert-title">Especies Exóticas Invasoras</h4>
+                        <p class="text-alert-desc">Protocolo permanente y preventivo basado rigurosamente en tres pilares operativos de actuación: <strong>Prevención</strong>, <strong>Vigilancia</strong> sobre el terreno y <strong>Detección Temprana</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= BIODIVERSIDAD (BASE DE DATOS DINÁMICA DE CENSOS) ================= -->
+        <section id="biodiversidad" class="tab-content">
+            <div class="container section-padding">
+                <div class="section-header text-center">
+                    <span class="section-tag">Inventario de la Finca</span>
+                    <h2 class="editorial-title">Base de Datos de Biodiversidad</h2>
+                    <div class="editorial-divider"></div>
+                    <p class="section-desc">Listado detallado de las 45 especies de vertebrados e invertebrados censadas en el territorio de la reserva. Puedes buscar y filtrar por clase biológica y conocer su estado de conservación oficial en España (CEEA / LESRPE / Libro Rojo).</p>
+                </div>
+
+                <!-- Buscador e Interfaz de Base de Datos -->
+                <div class="db-controls">
+                    <div class="search-input-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="species-search" oninput="searchAndFilterSpecies()" placeholder="Buscar especie por nombre común o científico...">
+                    </div>
+                    <div class="filter-pills-container">
+                        <button onclick="setCategoryFilter('all')" class="filter-pill active">Todos</button>
+                        <button onclick="setCategoryFilter('ave')" class="filter-pill">Aves</button>
+                        <button onclick="setCategoryFilter('anfibio')" class="filter-pill">Anfibios</button>
+                        <button onclick="setCategoryFilter('reptil')" class="filter-pill">Reptiles</button>
+                        <button onclick="setCategoryFilter('mamifero')" class="filter-pill">Mamíferos</button>
+                    </div>
+                </div>
+
+                <!-- Rejilla Dinámica de Fichas Científicas -->
+                <div class="grid grid-4" id="species-grid">
+                    <!-- Las fichas se inyectan a través del script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RECURSOS GENÉTICOS AUTÓCTONOS ================= -->
+        <section id="recursos" class="tab-content">
+            <div class="container section-padding">
+                <div class="section-header text-center">
+                    <span class="section-tag">Biodiversidad Doméstica</span>
+                    <h2 class="editorial-title">Conservación de Recursos Genéticos</h2>
+                    <div class="editorial-divider"></div>
+                    <p class="section-desc">La preservación de la dehesa mediterránea y sus pastizales depende directamente de la presencia y el pastoreo controlado de razas rústicas locales.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="genetic-card">
+                        <span class="genetic-label">Apis mellifera iberiensis</span>
+                        <h3>Abeja Ibérica</h3>
+                        <p class="paragraph">Especie indispensable para asegurar la polinización y perpetuidad de la flora de la reserva. Se maneja de manera respetuosa mediante técnicas no invasivas.</p>
+                        <div class="genetic-meta">
+                            <span>Rusticidad: Excelente</span>
+                            <span>Tratamientos: Orgánicos</span>
+                        </div>
+                    </div>
+
+                    <div class="genetic-card border-tierra">
+                        <span class="genetic-label danger">En Peligro de Extinción</span>
+                        <h3>Oveja Merina Negra</h3>
+                        <p class="paragraph">Variedad de oveja merina hoy casi desaparecida comercialmente. Su pastoreo guiado a diente mantiene limpios los montes y dehesas de matorral seco inflamable.</p>
+                        <div class="genetic-meta">
+                            <span>Estado: Crítico</span>
+                            <span>Función: Prevención Incendios</span>
+                        </div>
+                    </div>
+
+                    <div class="genetic-card">
+                        <span class="genetic-label">Adaptación Extrema</span>
+                        <h3>Avileña-Negra Ibérica</h3>
+                        <p class="paragraph">Vacuno rústico excelentemente adaptado al clima extremo y seco de Extremadura. Su pisada favorece la retención de agua y fertiliza de forma orgánica los suelos.</p>
+                        <div class="genetic-meta">
+                            <span>Régimen: Extensivo</span>
+                            <span>Abonado: Natural</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= USO SOSTENIBLE Y RELACIÓN DE MARCAS ================= -->
+        <section id="sostenibilidad" class="tab-content">
+            <div class="container section-padding">
+                
+                <!-- Relación de Marcas Zahra del Alagón -->
+                <div class="brand-panel">
+                    <div class="grid grid-2 gap-large items-center">
+                        <div>
+                            <span class="section-tag">Simbiosis Financiera</span>
+                            <h2 class="editorial-title">Zahra del Alagón</h2>
+                            <p class="paragraph-lead">La viabilidad a largo plazo de la Reserva Natural Ribera de los Majuelos se apoya en un modelo económico sólido y ético.</p>
+                            <p class="paragraph">Para canalizar y dotar de valor comercial a las producciones de la finca, se utiliza la marca independiente **Zahra del Alagón**. Bajo este sello se produce y distribuye:</p>
+                            <ul class="bullet-list">
+                                <li>Miel cruda procedente de colmenas de abeja ibérica.</li>
+                                <li>Carne ecológica con certificación de bienestar animal y pastoreo extensivo.</li>
+                                <li>Aceite de oliva virgen extra obtenido de olivares tradicionales que cuentan con cubiertas vegetales espontáneas permanentes.</li>
+                            </ul>
+                        </div>
+                        <div class="brand-flow-card">
+                            <h3>Ciclo de Financiación</h3>
+                            <div class="flow-step">
+                                <span class="step-badge">1</span>
+                                <p><strong>Producción Sostenible:</strong> Las colmenas y el ganado rústico habitan de forma extensiva en la finca, regenerando la cubierta vegetal.</p>
+                            </div>
+                            <div class="flow-step">
+                                <span class="step-badge">2</span>
+                                <p><strong>Consumo Responsable:</strong> Los frutos se comercializan bajo el sello de Zahra del Alagón, asegurando la máxima calidad artesanal.</p>
+                            </div>
+                            <div class="flow-step">
+                                <span class="step-badge">3</span>
+                                <p><strong>Reversión del 100%:</strong> Todo el beneficio de la miel y un mínimo del 10 % del vacuno y olivar retornan de forma inmediata a la Reserva.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACTUACIONES REALIZADAS ================= -->
+        <section id="actuaciones" class="tab-content">
+            <div class="container section-padding">
+                <div class="section-header text-center">
+                    <span class="section-tag">Hechos Demostrados</span>
+                    <h2 class="editorial-title">Actuaciones Ecológicas Realizadas</h2>
+                    <div class="editorial-divider"></div>
+                </div>
+
+                <!-- Línea Temporal Vertical -->
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Cese del Laboreo e Insumos Químicos</h4>
+                            <span class="timeline-date">Fase I (Desde Adquisición)</span>
+                            <p>Paralización inmediata del volteo agresivo de tierras y la aplicación de herbicidas sintéticos o plaguicidas. Transición completa a cubiertas vegetales espontáneas gestionadas mediante pastoreo de conservación.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Ejecución de Charcas para Anfibios</h4>
+                            <span class="timeline-date">Fase II (Infraestructura Hídrica)</span>
+                            <p>Excavación de dos lagunas temporales mediterráneas de más de 80 m² cada una. Diseñadas con pendientes suaves para favorecer la colonización natural de vegetación palustre y el desove de anfibios.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Revegetaciones de Bosque de Galería</h4>
+                            <span class="timeline-date">Fase III (Regeneración de Riberas)</span>
+                            <p>Dos fases consecutivas de replantación manual en tramos degradados del curso de agua fluvial utilizando plantones nativos de aliso, fresno y sauce de origen local certificado.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Red de Nidos y Refugios de Madera</h4>
+                            <span class="timeline-date">Fase IV (Microhábitats y Monitoreo)</span>
+                            <p>Colocación estratégica de 10 cajas nido para aves de bosque insectívoras de pequeño porte y 2 refugios para murciélagos con el fin de consolidar el control natural de invertebrados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patrimonio Cultural -->
+                <div class="heritage-panel">
+                    <h3>Patrimonio Cultural y Agroganadero</h3>
+                    <p>La dehesa y el paisaje rural del Valle del Alagón son un legado de incalculable valor histórico. Nos comprometemos formalmente a conservar, documentar y proteger las construcciones e infraestructuras tradicionales de piedra en seco presentes en la finca, así como los métodos de pastoreo tradicionales, siempre que demuestren ser ambientalmente equivalentes o superiores a las alternativas contemporáneas modernas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DIARIO DE CAMPO ================= -->
+        <section id="diario" class="tab-content">
+            <div class="container section-padding">
+                <div class="section-header text-center">
+                    <span class="section-tag">Cuaderno de Bitácora</span>
+                    <h2 class="editorial-title">Diario de Campo de la Reserva</h2>
+                    <div class="editorial-divider"></div>
+                </div>
+
+                <div class="grid grid-2 gap-medium">
+                    <div class="diary-post">
+                        <span class="diary-date"><i class="fa-solid fa-calendar-days"></i> 14 de Mayo de 2026 · Herpetología</span>
+                        <h3>Colonización exitosa de las nuevas charcas</h3>
+                        <p class="paragraph text-sm">Durante los muestreos nocturnos realizados esta semana, se ha constatado por primera vez el desove de Sapo Corredor y Ranita Meridional en las charcas excavadas el año pasado. La ausencia de pesticidas agrícolas ha propiciado un ciclo larvario sumamente saludable.</p>
+                    </div>
+
+                    <div class="diary-post">
+                        <span class="diary-date"><i class="fa-solid fa-calendar-days"></i> 22 de Abril de 2026 · Ornitología</span>
+                        <h3>Registro visual de Cigüeña Negra en la ribera</h3>
+                        <p class="paragraph text-sm">Nuestros investigadores han logrado fotografiar a un ejemplar adulto de Cigüeña Negra alimentándose solitariamente en los tramos más sombríos de la ribera fluvial. Su presencia confirma que la dehesa constituye un entorno tranquilo y seguro para el descanso de esta catalogada especie.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TRANSPARENCIA ================= -->
+        <section id="transparencia" class="tab-content">
+            <div class="container section-padding">
+                <div class="section-header text-center">
+                    <span class="section-tag">Compromiso Ético</span>
+                    <h2 class="editorial-title">Modelo Económico de Transparencia</h2>
+                    <div class="editorial-divider"></div>
+                    <p class="section-desc">Garantizamos por estatutos de custodia que las rentabilidades obtenidas por la marca Zahra del Alagón regresen de forma irrevocable a financiar la protección activa del territorio.</p>
+                </div>
+
+                <!-- Bloques Financieros -->
+                <div class="transparency-container">
+                    <h3 class="transparency-title">Distribución del 100% de los Beneficios de la Apicultura</h3>
+                    <div class="grid grid-3">
+                        <div class="transparency-block">
+                            <span class="percent">50%</span>
+                            <h5>Ampliación de Suelo</h5>
+                            <p>Adquisición de parcelas colindantes para expandir de forma ininterrumpida la superficie total protegida de la reserva y consolidar conectividad ecológica.</p>
+                        </div>
+                        <div class="transparency-block">
+                            <span class="percent">25%</span>
+                            <h5>Restauración Ecológica</h5>
+                            <p>Financiamiento directo de las fases de reforestación de riberas degradadas, adecuación de humedales y fomento de masas arbustivas nativas.</p>
+                        </div>
+                        <div class="transparency-block">
+                            <span class="percent">25%</span>
+                            <h5>Conservación y Monitoreo</h5>
+                            <p>Instalación de nidos, refugios de fauna, fototrampeo continuo de mamíferos y remuneración de peritajes científicos anuales de control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transparency-box-secondary text-center">
+                    <span class="box-tag">Otras Actividades (Ganado, Olivar y Compatibles)</span>
+                    <h3>Reinversión Mínima Garantizada del 10%</h3>
+                    <p>Un mínimo del 10 % del beneficio neto anual de todas las restantes actividades agrarias y comerciales secundarias desarrolladas en la dehesa se destina obligatoriamente a actuaciones de conservación, restauración e investigación científica dentro de la Reserva.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-content text-center">
+                <p>&copy; 2026 Reserva Natural Ribera de los Majuelos. Custodia y protección privada del territorio rural.</p>
+                <p class="text-accent">contacto@riberadelosmajuelos.org</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enlace al motor interactivo de comportamiento -->
+    <script src="script.js"></script>
+</body>
+</html>
